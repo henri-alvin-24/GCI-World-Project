@@ -1,0 +1,38 @@
+metric,value,unit,definition
+client_source_rows,100000.0,rows,Rows in Client.csv
+client_source_columns,50.0,columns,Columns in Client.csv
+record_source_rows,100000.0,rows,Rows in Record.csv
+record_source_columns,51.0,columns,Columns in Record.csv
+merged_rows,100000.0,rows,Inner merge on Customer_ID
+merged_columns,100.0,columns,Merged columns including the shared Customer_ID once
+duplicate_client_ids,0.0,records,Duplicate IDs in Client.csv
+duplicate_record_ids,0.0,records,Duplicate IDs in Record.csv
+churn_count_0_stay,50438.0,records,Rows where churn == 0
+churn_count_1_churn,49562.0,records,Rows where churn == 1
+stay_share,50.438,%,Observed sample share where churn == 0
+churn_share,49.562,%,Observed sample share where churn == 1
+negative_eqpdays_count,133.0,records,eqpdays < 0; flagged as invalid and excluded from equipment-age buckets
+negative_eqpdays_percent,0.133,%,Negative eqpdays divided by merged rows
+eqpdays_missing_count,1.0,records,Missing equipment-age values
+attempt_zero_count,8160.0,records,attempt_Mean == 0
+attempt_zero_percent,8.16,%,Zero-attempt accounts divided by merged rows
+overage_zero_count,42552.0,records,overage_share == 0; zero-heavy values separated from positive-value quantiles
+overage_positive_count,57091.0,records,Positive overage_share values included in positive-only quartiles
+drop_blk_mean_dormant_mean,0.0006127450979166666,raw metric units,Mean drop_blk_Mean when attempt_Mean == 0
+drop_blk_mean_active_mean,10.93668154759756,raw metric units,Mean drop_blk_Mean when attempt_Mean > 0
+drop_blk_mean_dormant_zero_share,99.95098039215686,%,Share of dormant accounts with drop_blk_Mean == 0
+rev_mean_negative_count,5.0,records,rev_Mean < 0; missing values excluded
+mou_mean_negative_count,0.0,records,mou_Mean < 0; missing values excluded
+months_nonpositive_count,0.0,records,months <= 0
+recv_sms_Mean_zero_count,99128.0,records,Exact zero count in recv_sms_Mean
+recv_sms_Mean_zero_percent,99.128,%,Share of exact zero values in recv_sms_Mean
+recv_sms_Mean_variance,4.525926006454774,squared units,Sample variance in recv_sms_Mean
+iwylis_vce_Mean_zero_count,30461.0,records,Exact zero count in iwylis_vce_Mean
+iwylis_vce_Mean_zero_percent,30.461,%,Share of exact zero values in iwylis_vce_Mean
+iwylis_vce_Mean_variance,260.6800914372677,squared units,Sample variance in iwylis_vce_Mean
+eqpdays_valid_mean_stay,363.9055033663681,days,Mean eqpdays for churn=0; excludes negative and missing values
+eqpdays_valid_median_stay,310.0,days,Median eqpdays for churn=0; excludes negative and missing values
+eqpdays_valid_mean_churn,421.4915480157528,days,Mean eqpdays for churn=1; excludes negative and missing values
+eqpdays_valid_median_churn,366.0,days,Median eqpdays for churn=1; excludes negative and missing values
+missing_cells_total,342969.0,cells,Total missing cells across the 100 original merged source columns
+missing_columns_count,43.0,columns,Original source columns containing at least one missing value

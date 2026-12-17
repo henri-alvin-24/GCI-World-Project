@@ -1,0 +1,11 @@
+test,feature_or_grouping,statistic,p_value,log10_p_value,p_value_reporting,n_stay,n_churn,stay_mean,churn_mean,stay_median,churn_median,interpretation_note,degrees_of_freedom
+Mann-Whitney U,eqpdays,1062588626.0,0.0,-355.9410357181111,<1e-300 (log10 p=-355.94),50351,49515,363.9055033663681,421.4915480157528,310.0,366.0,Valid non-negative equipment age; association only.,
+Mann-Whitney U,change_mou,1300498594.0,6.05837916875189e-59,-58.21764354946741,6.058379e-59,50225,48884,-5.344264974278865,-22.75900260482358,-3.0,-10.0,Change in usage; missing values excluded.,
+Mann-Whitney U,custcare_Mean,1323272230.0,5.94938638854352e-70,-69.2255278244919,5.949386e-70,50438,49562,1.982599098548951,1.5956882288717364,0.0,0.0,Customer-care contacts; zero-inflated.,
+Mann-Whitney U,drop_blk_rate,1011920272.5,2.0091985141427347e-25,-24.696977151685015,2.009199e-25,46974,44866,0.06783342049241949,0.07281159219488019,0.0528846153919656,0.05555555558333333,Active accounts only (attempt_Mean > 0); denominator uses attempt_Mean + 1.,
+Mann-Whitney U,overage_share,1203334052.0,6.034176924018826e-18,-17.219381960319687,6.034177e-18,50326,49317,0.14018681986911488,0.15713922683285877,0.020155983022613254,0.030958611285150928,"Defined as ovrrev_Mean / (max(rev_Mean, 0) + 1).",
+Mann-Whitney U,rev_Mean,1278416183.5,1.583718254837171e-16,-15.80032207732537,1.583718e-16,50326,49317,59.21869245850767,58.211073936641824,48.87625,47.49,Revenue per month proxy; missing values excluded.,
+Chi-square independence,eqpdays_quintile,2960.3894778787317,0.0,-639.6697951027829,<1e-300 (log10 p=-639.67),50351,49515,,,,,Pearson chi-square across non-negative eqpdays quintiles.,4.0
+Chi-square independence,change_mou_band,222.73773340553436,5.1391291606507576e-48,-47.28911046714592,5.139129e-48,50225,48884,,,,,Pearson chi-square across change_mou bands.,3.0
+Chi-square independence,overage_band,176.3359356564198,4.564013922947587e-37,-36.34065303939622,4.564014e-37,50326,49317,,,,,Pearson chi-square: zero-overage group versus positive-overage quartiles.,4.0
+Chi-square independence,arpu_tier,71.54661519299609,2.909711372064467e-16,-15.53615008858678,2.909711e-16,50326,49317,,,,,Pearson chi-square across rev_Mean terciles.,2.0
