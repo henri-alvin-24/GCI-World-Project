@@ -28,8 +28,8 @@ The following values match the executed outputs, `outputs/tables/`, `docs/PROJEC
 | Training 5-fold CV ROC-AUC | `0.6984790878` | PASS |
 | Top-20% churner capture | `29.82715717%` | PASS |
 | Test churners captured in top 20% | `4,435 / 14,869` | PASS |
-| Base prior | `3%` 60-day scenario | PASS |
-| Base incremental win-back | `20%` scenario | PASS |
+| Base prior | `3%` 60-day selected case | PASS |
+| Base incremental win-back | `20%` selected case | PASS |
 | Net annual impact per 100k | `$23,460.08` | PASS |
 | Base ROI | `89.134%` | PASS |
 | Break-even incremental win-back | `10.5745%` | PASS |
@@ -51,7 +51,7 @@ The following values match the executed outputs, `outputs/tables/`, `docs/PROJEC
 
 ## 4. Remaining user actions before Omnicampus upload
 
-1. Execute the generator with the final output filename based on the real Omnicampus account name, if required:
+1. Execute the generator with the final output filename based on the Omnicampus account name:
 
    ```bash
    python scripts/generate_retention_deck_modern.py \

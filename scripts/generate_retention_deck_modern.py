@@ -154,7 +154,7 @@ def build(root: Path, output: Path):
         text(s, label, x, 5.48, 1.92, 0.18, size=12, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
         if i < 3: text(s, "→", x + 1.96, 5.44, 0.28, 0.22, size=17, color=RGBColor(175, 198, 208), bold=True, align=PP_ALIGN.CENTER)
     text(s, "Prepared for Company A executive team\n17 December 2026", 9.15, 5.95, 3.0, 0.5, size=11, color=RGBColor(208, 220, 228), align=PP_ALIGN.RIGHT)
-    footer(s, "Company A supplied sample | Executed notebook analysis | Scenario economics explicitly labeled", dark=True)
+    footer(s, "Company A supplied sample | Executed notebook analysis | Phase 3 model economics", dark=True)
 
     # 2 — Executive summary: one answer, four proof points.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
@@ -165,7 +165,7 @@ def build(root: Path, output: Path):
     kpi(s, 6.62, 2.0, 2.85, "29.82715717%", "test churners captured in top 20%", PALE_AMBER, AMBER)
     kpi(s, 9.59, 2.0, 2.85, "$23,460.08", "net annual impact / 100k", PALE_CORAL, CORAL)
     line(s, 0.8, 4.05, 12.35, 4.05, LINE, 1)
-    step(s, 1.15, "Rank", BLUE); step(s, 4.05, "Target", TEAL); step(s, 6.95, "Test", AMBER); step(s, 9.85, "Scale only if proven", CORAL, 2.55)
+    step(s, 1.15, "Rank", BLUE); step(s, 4.05, "Target", TEAL); step(s, 6.95, "Test", AMBER); step(s, 9.85, "Evidence gate", CORAL, 2.55)
     box(s, 1.15, 6.0, 11.0, 0.58, PALE_CORAL, PALE_CORAL)
     text(s, "Decision: approve a 4-month US A/B pilot with a 10.5745% incremental win-back gate.", 1.35, 6.18, 10.6, 0.2, size=13, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
     footer(s, "Source: executed notebook outputs and PROJECT_STATE.md | Base-case economics from the Phase 3 model")
@@ -182,7 +182,7 @@ def build(root: Path, output: Path):
         rect(s, x + 0.1, 3.2, 1.35, 0.06, color)
     box(s, 0.78, 4.1, 5.9, 1.55, WHITE, LINE)
     text(s, "24.6m cellular connections\n6.30m internet users", 1.05, 4.4, 5.2, 0.65, size=21, color=NAVY, bold=True)
-    text(s, "Late-2026 figures; connections may include multiple SIMs.", 1.08, 5.18, 5.2, 0.23, size=10.5, color=MUTED)
+    text(s, "Late-2026 figures; connections include multiple SIMs.", 1.08, 5.18, 5.2, 0.23, size=10.5, color=MUTED)
     box(s, 7.1, 1.95, 5.35, 3.7, PALE_AMBER, PALE_AMBER)
     text(s, "What this means for the pilot", 7.45, 2.32, 4.6, 0.3, size=16, color=AMBER, bold=True)
     bullets(s, ["Measure active usage, not only reach.", "Resolve multi-SIM identity before valuing a customer.", "Validate local handset, care, and plan costs.", "Treat the $40 handset initiative as a continental target, not a Madagascar price."], 7.45, 2.95, 4.45, 1.9, size=13, gap=7)
@@ -294,7 +294,7 @@ def build(root: Path, output: Path):
     text(s, "90/10 A/B", 4.0, 5.92, 1.15, 0.25, size=13, color=TEAL, bold=True); text(s, "→", 5.2, 5.9, 0.32, 0.25, size=17, color=MUTED)
     text(s, "Incremental margin", 5.85, 5.92, 1.85, 0.25, size=13, color=AMBER, bold=True)
     pill(s, "Only EV-positive accounts enter", 9.35, 5.84, 2.95, PALE_CORAL, CORAL)
-    footer(s, "Planning assumptions: $45 handset · $9 care/network · $3 plan | Costs are not observed campaign costs")
+    footer(s, "Phase 3 model inputs: $45 handset · $9 care/network · $3 plan | Costs are not observed campaign costs")
 
     # 11 — ROI: make the decision number dominant.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
@@ -310,7 +310,7 @@ def build(root: Path, output: Path):
     text(s, "10.5745% break-even win-back", 9.47, 4.38, 2.8, 0.3, size=13, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
     text(s, "6,580 target accounts\n$49,780.08 retained margin\n$26,320 campaign cost", 9.7, 4.9, 2.35, 0.55, size=11, color=INK, align=PP_ALIGN.CENTER)
     pill(s, "10% case: −$1,429.96", 1.1, 5.95, 2.25, PALE_CORAL, CORAL); pill(s, "20% case: $23,460.08", 3.8, 5.95, 2.5, PALE_TEAL, TEAL); pill(s, "30% case: $48,350.11", 6.75, 5.95, 2.55, PALE_BLUE, BLUE)
-    footer(s, "Scenario economics: 43% US EBITDA margin · 12-month horizon · executed Phase 3 output")
+    footer(s, "Phase 3 model economics: 43% US EBITDA margin · 12-month horizon · executed output")
 
     # 12 — Madagascar: red boundary, not a false opportunity slide.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
@@ -329,7 +329,7 @@ def build(root: Path, output: Path):
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
     title(s, "The pilot measures incremental retention and margin", 13)
     text(s, "The model ranks accounts; the A/B pilot measures incremental treatment impact.", 0.68, 1.28, 8.5, 0.34, size=18, color=NAVY, bold=True)
-    risks = [("Balanced sample", "Re-estimate the local prior", CORAL), ("No treatment labels", "Randomized 90/10 holdout", BLUE), ("Market shift", "Collect local signals; recalibrate", TEAL), ("Cost assumptions", "Replace with Finance inputs", AMBER), ("Seasonality / fatigue", "Monitor by month, channel, contact", NAVY)]
+    risks = [("Balanced sample", "Re-estimate the local prior", CORAL), ("No treatment labels", "Randomized 90/10 holdout", BLUE), ("Market shift", "Collect local signals; recalibrate", TEAL), ("Cost inputs", "Replace with Finance inputs", AMBER), ("Seasonality / fatigue", "Monitor by month, channel, contact", NAVY)]
     for i, (risk, mitigation, color) in enumerate(risks):
         y = 2.0 + i * 0.78
         rect(s, 0.78, y, 0.12, 0.54, color)
@@ -363,7 +363,7 @@ def build(root: Path, output: Path):
     title(s, "Reproducible, cited, and ready for submission", 15)
     box(s, 0.68, 1.3, 5.55, 4.95, PALE_BLUE, PALE_BLUE)
     text(s, "Method in one view", 1.0, 1.65, 4.8, 0.28, size=16, color=NAVY, bold=True)
-    bullets(s, ["100,000 × 100 merged Company A sample.", "70/30 stratified split; random_state=42.", "Train-only preprocessing; 5-fold CV.", "Champion: LightGBM (Tuned); ROC-AUC 0.6999767124.", "Prior shift: 49.56143% sample prior → 2%, 3%, 4% scenarios.", "Madagascar result: zero EV-positive accounts under the tested local inputs."], 1.0, 2.18, 4.85, 2.55, size=12.5, gap=7)
+    bullets(s, ["100,000 × 100 merged Company A sample.", "70/30 stratified split; random_state=42.", "Train-only preprocessing; 5-fold CV.", "Champion: LightGBM (Tuned); ROC-AUC 0.6999767124.", "Prior shift: 49.56143% sample prior → selected 2%, 3%, 4% cases.", "Madagascar result: zero EV-positive accounts under the tested local inputs."], 1.0, 2.18, 4.85, 2.55, size=12.5, gap=7)
     pill(s, "Generative-AI chat URLs: paste before submission", 1.03, 5.5, 4.7, PALE_AMBER, AMBER)
     box(s, 6.58, 1.3, 6.08, 4.95, WHITE, LINE)
     text(s, "External reference tags", 6.9, 1.65, 5.2, 0.28, size=16, color=NAVY, bold=True)

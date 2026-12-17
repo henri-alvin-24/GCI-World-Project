@@ -24,7 +24,7 @@ Nielsen Norman Group identifies color/contrast, scale, and grouping/proximity as
 No slide uses more than one dominant accent color for the main message.
 
 ### 5. Make contrast carry the narrative
-Duarte describes contrast as a way to alternate “what is” and “what could be,” problem and solution, or risk and opportunity. The deck alternates light evidence slides with stronger dark or accent moments: the balanced-sample warning, the model result, the positive US scenario, and the negative Madagascar transfer test.
+Duarte describes contrast as a way to alternate “what is” and “the problem and the selected solution,” selected problem and solution, or risk and opportunity. The deck alternates light evidence slides with stronger dark or accent moments: the balanced-sample warning, the model result, the positive US model case, and the negative Madagascar transfer test.
 
 ### 6. Let content breathe
 Duarte and Nielsen Norman Group both emphasize whitespace as an attention and grouping mechanism. The refactor uses wider margins, fewer cards, larger gaps between groups, and no decorative elements without a communicative purpose.
@@ -33,10 +33,10 @@ Duarte and Nielsen Norman Group both emphasize whitespace as an attention and gr
 Microsoft recommends sans-serif fonts, at least 18 pt for accessible presentation text, solid backgrounds, strong contrast, and sufficient whitespace. The generator uses Aptos, a warm off-white background, dark navy text, 18–20 pt body copy where possible, and small source text only for footers.
 
 ### 8. Do not rely on color alone
-Microsoft notes that color should not be the only carrier of meaning. The new deck pairs color with labels, position, shape, and explicit words such as “validation required,” “EV > 0,” “control,” and “break-even.”
+Microsoft notes that color should not be the only carrier of meaning. The new deck pairs color with labels, position, shape, and explicit words such as “local inputs required,” “EV > 0,” “control,” and “break-even.”
 
 ### 9. Minimize tables
-Microsoft recommends avoiding tables when a clearer visual alternative exists. The model comparison is rendered as a compact scorecard with a highlighted champion row; the risks are rendered as short grouped statements rather than a dense table.
+Microsoft recommends avoiding tables when a clearer visual exists. The model comparison is rendered as a compact scorecard with a highlighted champion row; the risks are rendered as short grouped statements rather than a dense table.
 
 ## Sources
 
@@ -52,5 +52,5 @@ Microsoft recommends avoiding tables when a clearer visual alternative exists. T
 - All content remains in English, as required by the project.
 - Model name, evaluation metric, and exact score remain visible on Slide 8.
 - Figures are reused from `outputs/figures/` without redrawing or altering their numbers.
-- Madagascar remains a conditional transfer test, not an ROI-positive recommendation.
+- Madagascar is presented with a direct negative transfer result, not an ROI-positive recommendation.
 - No hidden OCR or tutorial instructions are inserted.

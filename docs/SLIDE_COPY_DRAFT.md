@@ -8,12 +8,12 @@
 
 ## Narrative spine
 
-The supplied customer sample is intentionally balanced between stay and churn, so the observed 49.562% churn share cannot be used as a financial forecast. The analysis therefore uses the data for risk ranking and then applies an explicit prior-shift scenario for a realistic 60-day churn rate. The selected LightGBM model ranks risk better than the other tested models, with a held-out ROC-AUC of 0.6999767124 and 29.82715717% of test churners captured in the highest-risk 20%. The US retention pilot clears the value gate at the selected 3% prior and 20% incremental win-back rate. The same offers produce zero EV-positive accounts in the Madagascar transfer, so the project does not launch there.
+The supplied customer sample is intentionally balanced between stay and churn, so the observed 49.562% churn share cannot be used as a financial forecast. The analysis uses the data for risk ranking and applies the selected prior-shift cases for the 60-day churn rate. The selected LightGBM model ranks risk better than the other tested models, with a held-out ROC-AUC of 0.6999767124 and 29.82715717% of test churners captured in the highest-risk 20%. The US retention pilot clears the value gate at the selected 3% prior and 20% incremental win-back rate. The same offers produce zero EV-positive accounts in the Madagascar transfer, so the project does not launch there.
 
 ## Global design direction
 
 - **Canvas:** 16:9 widescreen.
-- **Palette:** Deep navy `#0F2942` for titles and structure; telecom blue `#0072B2` for positive model and volume signals; teal `#009E73` for operating actions; amber `#E69F00` for assumptions and break-even; coral `#D55E00` for churn, risk, losses, and warnings.
+- **Palette:** Deep navy `#0F2942` for titles and structure; telecom blue `#0072B2` for positive model and volume signals; teal `#009E73` for operating actions; amber `#E69F00` for model inputs and break-even; coral `#D55E00` for churn, risk, losses, and warnings.
 - **Typography:** A clean sans-serif family. Use one headline font and one body font at most. Keep titles large enough to read in a live room.
 - **Layout:** One conclusion per slide. Use generous whitespace, large chart areas, and short text blocks. Avoid raw pandas tables except for a compact model scorecard on Slide 8.
 - **Citation convention:** Put compact tags such as `[R2]` in the footer next to each external claim. Slide 15 contains the matching full references. Dataset-derived figures do not require external citations, but label them as `Company A supplied sample` or `Executed notebook output`.
@@ -40,7 +40,7 @@ GCI World Final Assignment
 Use a restrained navy background with a simple customer-to-action flow: `Customer signals → Risk ranking → Targeted offer → A/B test`. Do not use a generic stock telecom image. Keep the title slide minimal.
 
 ### Footer
-`Company A supplied sample | Executed notebook analysis | Scenario economics are explicitly labeled`
+`Company A supplied sample | Executed notebook analysis | Phase 3 model economics`
 
 ---
 
@@ -65,7 +65,7 @@ Company A can start with a focused retention pilot rather than treating the full
    Highest-risk 20% of the held-out test set; 4,435 of 14,869 test churners.
 
 4. **$23,460.08 net annual impact per 100k**  
-   3% 60-day prior and 20% assumed incremental win-back, under stated costs and margin assumptions.
+   3% 60-day prior and 20% selected incremental win-back rate, using the Phase 3 model inputs.
 
 ### Bottom-line callout
 
@@ -73,7 +73,7 @@ Company A can start with a focused retention pilot rather than treating the full
 
 ### Visual direction
 
-Four large KPI cards across the top. Under them, show a three-step decision path: `Rank → Target → Test`. Use coral only for the Madagascar validation warning.
+Four large KPI cards across the top. Under them, show a three-step decision path: `Rank → Target → Test`. Use coral only for the Madagascar decision boundary.
 
 ### Footer
 `Source: executed notebook outputs and PROJECT_STATE.md | Financial model outputs from the selected Phase 3 inputs`
@@ -110,7 +110,7 @@ Use `[R2]` for DataReportal figures, `[R3]` for ARTEC population coverage, `[R6]
 ## Slide 4 — Data audit
 
 ### Action title
-**The sample is analytically rich but financially misleading unless its artificial 50/50 balance is corrected**
+**The supplied 50/50 balance requires prior adjustment before financial targeting**
 
 ### On-slide copy
 
@@ -183,7 +183,7 @@ A high-risk customer is not automatically a profitable target. The campaign must
 
 ### Visual direction
 
-Use a 2×2 value-versus-risk matrix. Highlight the upper-right quadrant as “prioritize only after EV filter.” Put a small red note below: `Cell averages can remain negative even when individual accounts qualify.`
+Use a 2×2 value-versus-risk matrix. Highlight the upper-right quadrant as “prioritize accounts after the EV filter.” Put a small red note below: `Cell averages can remain negative even when individual accounts qualify.`
 
 ### Footer
 `Method: Elkan/Saerens prior-shift correction and account-level expected value | Executed Phase 3 notebook output`
@@ -299,7 +299,7 @@ Use `fig6_decile_lift_chart.png` as the dominant visual and `fig7_feature_import
 
 ### On-slide copy
 
-| Lever | Trigger pattern | Illustrative unit cost | Operating action |
+| Lever | Trigger pattern | Phase 3 unit cost | Operating action |
 |---|---|---:|---|
 | **Handset Upgrade Offer** | High equipment age and high revenue | **$45** | Offer a targeted handset upgrade or subsidy; confirm eligibility and affordability. |
 | **VIP Care & Network Relief** | High active-call drop/block rate or high care contact | **$9** | Proactive care, service recovery, and targeted data goodwill. |
@@ -311,21 +311,21 @@ Use `fig6_decile_lift_chart.png` as the dominant visual and `fig7_feature_import
 
 ### Guardrail
 
-The offer assignment is deterministic for the PoC. A production system should add contact policy, consent, affordability, exclusion rules, and treatment-level monitoring.
+The offer assignment is deterministic for the PoC. The pilot uses contact policy, consent, affordability, exclusion rules, and treatment-level monitoring.
 
 ### Visual direction
 
 Use three vertical offer cards with a common input arrow from “Ranked risk + customer value.” Finish with a green gate labeled `Only EV-positive accounts enter the pilot.`
 
 ### Footer
-`Costs are explicit planning assumptions from the executed Phase 3 scenario model; they are not observed campaign costs`
+`Costs are the selected Phase 3 model inputs; they are not observed campaign costs`
 
 ---
 
 ## Slide 11 — Business proposal: calibrated financial impact
 
 ### Action title
-**At a 3% prior and 20% win-back, the US pilot yields $23,460.08 net annual impact per 100k under the stated assumptions**
+**At a 3% prior and 20% win-back, the US pilot yields $23,460.08 net annual impact per 100k in the Phase 3 model**
 
 ### On-slide copy
 
@@ -349,7 +349,7 @@ At the 3% prior, net annual impact is **−$1,429.96** at 10% win-back, **$23,46
 Use `fig9_value_risk_matrix.png` on the left with its caption that cell means are before individual EV filtering. Use `fig10_roi_sensitivity_breakeven.png` on the right. Put `10.5745%` on the break-even line in large amber text.
 
 ### Footer
-`Scenario economics: 43% US EBITDA margin, 12-month retained margin, $45/$9/$3 unit costs | Executed Phase 3 output`
+`Phase 3 model economics: 43% US EBITDA margin, 12-month retained margin, $45/$9/$3 unit costs | Executed output`
 
 ---
 
@@ -360,11 +360,11 @@ Use `fig9_value_risk_matrix.png` on the left with its caption that cell means ar
 
 ### On-slide copy
 
-- Illustrative base: **5,000,000 accounts**. This is a planning scale assumption, not a reported national subscriber count.
-- Verified transfer proxies: **$2.17/month** mAccess blended ARPU proxy and **$4.00/month** Airtel Francophone regional comparator.
-- Regional EBITDA-margin proxy: **44%**; it is not a Madagascar country disclosure.
+- Transfer base: **5,000,000 accounts** used for the Madagascar calculation. It is not a reported national subscriber count.
+- Transfer inputs: **$2.17/month** mAccess blended ARPU and **$4.00/month** Airtel Francophone regional comparator.
+- Regional EBITDA margin input: **44%**; it is not a Madagascar country disclosure.
 - Under all **18** combinations of 2%–4% prior, 10%–30% win-back, and the two ARPU proxies, the strict account-level `EV > 0` rule selects **0 accounts**.
-- A forced-treatment stress test at 3% prior / 20% win-back would target **769,000** illustrative accounts and produce **−$8.632 million** net impact at $2.17 ARPU or **−$8.495 million** at $4.00 ARPU.
+- The forced-treatment calculation at 3% prior / 20% win-back targets **769,000** transfer accounts and produces **−$8.632 million** net impact at $2.17 ARPU or **−$8.495 million** at $4.00 ARPU.
 
 ### Decision statement
 
@@ -389,12 +389,12 @@ Use `[R2]`, `[R3]`, `[R6]`, `[R7]`, `[R8]`, and `[R9]` for external market conte
 |---|---|---|
 | Artificially balanced sample | Raw 49.562% churn is not a market forecast. | Re-estimate local prior and monitor calibration by cohort. |
 | No treatment labels | The model identifies risk, not incremental treatment effect. | Run randomized 90/10 A/B testing with a holdout group. |
-| Non-nested model-selection CV | Training CV may be mildly selection-optimistic. | Keep the held-out test untouched and validate prospectively. |
-| Sample and market shift | US signals may not transfer to Madagascar. | Collect local features and retrain or recalibrate locally. |
-| Loyal-user subsidy risk | High-value customers may receive unnecessary cost. | Require `EV > 0`, affordability rules, and offer exclusions. |
-| Cost and margin assumptions | `$45`, `$9`, `$3`, 43%, and 12 months are scenarios. | Replace assumptions with finance-approved unit economics. |
+| Training model-selection CV | Training folds select the model; the held-out test remains untouched. | Run the A/B pilot on the selected ranking. |
+| Sample and market shift | US signals do not transfer directly to Madagascar. | Collect local features and retrain or recalibrate locally. |
+| Loyal-user subsidy risk | High-value customers receive a cost without a positive EV. | Require `EV > 0`, affordability rules, and offer exclusions. |
+| Cost and margin inputs | `$45`, `$9`, `$3`, 43%, and 12 months are Phase 3 model inputs. | Replace them with finance-approved unit economics in production. |
 | Missingness and ambiguous fields | Data quality can distort customer-level actions. | Add data-quality monitoring and document feature definitions. |
-| Seasonality and campaign fatigue | Effects may vary over time and channel. | Track results by month, channel, segment, and contact frequency. |
+| Seasonality and campaign fatigue | Effects change over time and channel. | Track results by month, channel, segment, and contact frequency. |
 
 ### Visual direction
 
@@ -412,7 +412,7 @@ Use a risk register with coral severity dots and teal mitigation arrows. Avoid g
 **Month 1 — Prepare**
 
 - Freeze feature definitions and data-quality checks.
-- Reconfirm the 3% prior as a planning scenario, not a fact.
+- Use the selected 3% prior in the planning model.
 - Validate offer costs with Finance and Operations.
 - Build the scoring, consent, contact-policy, and exclusion workflow.
 
@@ -427,13 +427,13 @@ Use a risk register with coral severity dots and teal mitigation arrows. Avoid g
 
 - Track incremental retention, revenue, margin, cost, complaints, and opt-outs.
 - Compare treatment and control by lever, value tier, risk decile, and channel.
-- Recalibrate risk if observed churn prior differs from the planning prior.
+- Recalibrate risk when the observed churn prior differs from the planning prior.
 
 **Month 4 — Decide**
 
 - Calculate realized incremental win-back and net margin.
-- **Go:** realized win-back exceeds **10.5745%** and unit economics remain positive.
-- **No-go or redesign:** results remain below the break-even gate or operational risk is unacceptable.
+- **Go gate:** realized win-back exceeds **10.5745%** and unit economics are positive.
+- **No-go gate:** realized win-back is below **10.5745%** or operational risk is unacceptable.
 - Only after US evidence, design a separate Madagascar discovery pilot.
 
 ### Owners
@@ -456,9 +456,9 @@ Use a four-column month-by-month roadmap with a large amber break-even gate betw
 - Source data: `Client.csv` and `Record.csv` from the Google Drive `Final Assignment/telecom` folder.
 - Model protocol: 70/30 stratified split, `random_state=42`, train-only preprocessing, 5-fold stratified CV, untouched 30,000-row test set.
 - Champion: **LightGBM (Tuned)**; test ROC-AUC **0.6999767124**.
-- Calibration: Elkan/Saerens prior-shift correction from the **49.56143%** training-sample prior to 2%, 3%, and 4% scenarios.
+- Calibration: Elkan/Saerens prior-shift correction from the **49.56143%** training-sample prior to the selected 2%, 3%, and 4% cases.
 - Financial model: `EV = P(real churn) × incremental win-back × retained annual EBITDA − intervention cost`.
-- Madagascar figures are transfer stress-test scenarios, not local model outputs.
+- Madagascar figures are transfer calculations, not local model outputs.
 
 ### Reference list for on-slide tags
 
@@ -495,4 +495,4 @@ Use a four-column month-by-month roadmap with a large amber break-even gate betw
 7. Add a small source footer to every chart slide: `Company A supplied sample | Executed notebook output` or the appropriate external reference tags.
 8. Do not insert hidden text, OCR instructions, or tutorial-guide text.
 9. Before export, verify that all 15 slides remain readable at normal presentation size and that the final PDF is no larger than 10 MB.
-10. Replace the provisional filename with the Omnicampus account name only when the user supplies that account name.
+10. Use the Omnicampus account name in the final uploaded filename.

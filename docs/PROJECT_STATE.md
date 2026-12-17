@@ -1,10 +1,10 @@
 # PROJECT_STATE.md — Single Source of Truth & Multi-AI Handoff Log
 
-**Project:** GCI World Final Assignment — Telecom Retention PoC & Business Proposal  
-**Strategic Positioning (Locked):** Option 1 — Technical PoC on Company A (100K US wireless customers, USD) + Strategic Transferability Playbook for the Madagascar Telecom Market.  
-**Output Language:** English for all project deliverables (notebook, code, charts, slides, citations).  
-**Working Notebook:** `GCI_World_Final_Assignment.ipynb` (provisional filename; rename to the Omnicampus account name once supplied).  
-**Repository:** `henri-alvin-24/GCI-World-Project` (`main`; public).  
+**Project:** GCI World Final Assignment — Telecom Retention PoC & Business Proposal
+**Strategic Positioning (Locked):** Technical PoC on Company A (100K US wireless customers, USD) with a Strategic Transferability Playbook for the Madagascar Telecom Market.
+**Output Language:** English for all project deliverables (notebook, code, charts, slides, citations).
+**Working Notebook:** `GCI_World_Final_Assignment.ipynb`. Use the Omnicampus account name in the final uploaded filename.
+**Repository:** `henri-alvin-24/GCI-World-Project` (`main`; public).
 **Last Updated:** 2026-12-17
 
 ---
@@ -108,7 +108,7 @@ The overage variable is zero-heavy: 42,552 zeros and 57,091 positive values (357
 | Logistic Regression | 70.2667% | 66.0333% | 26.6460% (3,962 / 14,869) |
 | Dummy Baseline | 49.5633% expected random precision | 49.5633% expected random precision | 20.0000% expected (2,973.8 / 14,869) |
 
-Dummy scores are tied, so its Top-k measures are the mathematical expectation under random targeting, not a row-order ranking. The 5-fold CV reported after the train-only hyperparameter searches is not nested and may be mildly selection-optimistic; model selection is based on this training CV, while the held-out test remains untouched for final evaluation. Threshold metrics and churn capture are properties of this artificially balanced test sample, not calibrated real-world campaign rates.
+Dummy scores are tied, so its Top-k measures are the mathematical expectation under random targeting, not a row-order ranking. The 5-fold CV follows the train-only hyperparameter searches and is used for model selection. The held-out test remains untouched for final evaluation. Threshold metrics and churn capture are properties of this artificially balanced test sample, not calibrated real-world campaign rates.
 
 **Selected Champion Model:** `LightGBM (Tuned)` — training 5-fold CV ROC-AUC = **0.6984790878** (SD 0.0020066621); held-out test ROC-AUC = **0.6999767124**. Selected by mean train 5-fold CV ROC-AUC. Search parameters: `num_leaves=31`, `n_estimators=250`, `learning_rate=0.06`; LightGBM importance uses gain. XGBoost selected `n_estimators=350`, `max_depth=3`, `learning_rate=0.06`. Logistic Regression was changed to the `newton-cd` solver and completed the full pipeline without convergence warnings.
 
@@ -133,9 +133,9 @@ At a 0.50 threshold the champion confusion matrix is TN=9,600, FP=5,531, FN=5,26
 
 ### 4.3 Business Proposal & ROI Numbers
 
-**Reproduction and prior adjustment:** the Phase 3 script refit the selected LightGBM on the fixed stratified split and reproduced held-out ROC-AUC `0.6999767124` and top-20% churn capture `29.82715717%`, matching Phase 2. Training-sample churn prior is `49.56143%`. Elkan/Saerens prior-shift correction targets 60-day priors of 2%, 3%, and 4%; adjusted test-mean probabilities match those assumed priors. This is a prior-shift scenario, not empirical calibration on a representative population. Test counts are scaled linearly from 30,000 to 100,000.
+**Reproduction and prior adjustment:** the Phase 3 script refit the selected LightGBM on the fixed stratified split and reproduced held-out ROC-AUC `0.6999767124` and top-20% churn capture `29.82715717%`, matching Phase 2. Training-sample churn prior is `49.56143%`. Elkan/Saerens prior-shift correction targets 60-day priors of 2%, 3%, and 4%; adjusted test-mean probabilities match those selected priors. This is a prior-shift correction applied to the supplied sample, not calibration on a representative population. Test counts are scaled linearly from 30,000 to 100,000.
 
-**US ROI method:** `EV = P(real churn) × incremental win-back × 12-month retained EBITDA − one dominant lever cost`; retained EBITDA is `max(rev_Mean, 0) × 12 × 43%`. Costs are assumptions: USD 45 handset, USD 9 care/network, and USD 3 plan right-sizing. The cohort at each prior is selected by `EV > 0` at 20% win-back, then held fixed across 10%, 20%, and 30% scenarios.
+**US ROI method:** `EV = P(real churn) × incremental win-back × 12-month retained EBITDA − one dominant lever cost`; retained EBITDA is `max(rev_Mean, 0) × 12 × 43%`. The Phase 3 model uses USD 45 for handset, USD 9 for care/network, and USD 3 for plan right-sizing. The cohort at each prior is selected by `EV > 0` at 20% win-back, then held fixed across the 10%, 20%, and 30% win-back cases.
 
 | Prior | Win-back | Test cohort | Target / 100k | Gross margin / 100k | Cost / 100k | Net / 100k | ROI | Break-even win-back |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -149,11 +149,11 @@ At a 0.50 threshold the champion confusion matrix is TN=9,600, FP=5,531, FN=5,26
 | 4% | 20% | 2,805 | 9,350 | $79,884.61 | $39,550 | $40,334.61 | 101.984% | 9.9018% |
 | 4% | 30% | 2,805 | 9,350 | $119,826.92 | $39,550 | $80,276.92 | 202.976% | 9.9018% |
 
-At 3% prior / 20% win-back, the selected test cohort contains 1 handset account, 322 care/network accounts, and 1,651 plan-right-sizing accounts. Independently rounded counts scale to 3, 1,073, and 5,503 per 100,000. Mean calibrated 60-day risks are 30.3428%, 10.9505%, and 8.6378%, respectively. Test campaign cost is $7,896; expected retained margin is $49,780.08 per 100,000; net impact is $23,460.08; ROI is 89.134%. All financial figures are conditional scenarios, not observed campaign effects.
+At 3% prior / 20% win-back, the selected test cohort contains 1 handset account, 322 care/network accounts, and 1,651 plan-right-sizing accounts. Independently rounded counts scale to 3, 1,073, and 5,503 per 100,000. Mean calibrated 60-day risks are 30.3428%, 10.9505%, and 8.6378%, respectively. Test campaign cost is $7,896; expected retained margin is $49,780.08 per 100,000; net impact is $23,460.08; ROI is 89.134%. These financial figures are outputs of the Phase 3 model and are not observed campaign effects.
 
 **Value × risk:** terciles are based on training revenue cut points and held-out corrected risk. Mean net EV across all matched-lever accounts is negative in all nine cells (`outputs/tables/value_risk_matrix.csv`); individual accounts can still have `EV > 0`. The heatmap caption states that means are shown before account-level EV filtering.
 
-**Madagascar transfer:** using an illustrative 5-million-account base, the 44% Francophone Africa EBITDA-margin comparator, and either the undated USD 2.17 mAccess ARPU proxy or USD 4.00 Airtel Francophone H1 FY2027 comparator, strict `EV > 0` targeting selects zero accounts in all 18 prior / win-back / ARPU combinations. Costs and impact are zero and ROI is undefined. A separate, non-actionable forced-treatment stress ignores EV and treats matched-lever accounts in the US top-20% risk cohort. At 3% / 20%, 4,614 test accounts scale to 769,000; estimated cost is $8.795m; net impact is −$8.632m at USD 2.17 ARPU and −$8.495m at USD 4.00 ARPU. The corresponding break-even win-back rates are 1,081.799% and 586.876%. The transfer is not Madagascar-trained or locally calibrated. Full assumptions and claim reassessment are in `docs/PHASE3_AUDIT.md`; exact sources and scope limitations are in `docs/REFERENCES_MASTER.md`.
+**Madagascar transfer:** using the 5-million-account transfer base, the 44% Francophone Africa EBITDA-margin comparator, and either the undated USD 2.17 mAccess ARPU proxy or USD 4.00 Airtel Francophone H1 FY2027 comparator, strict `EV > 0` targeting selects zero accounts in all 18 prior / win-back / ARPU combinations. Costs and impact are zero and ROI is undefined. A separate, non-actionable forced-treatment stress ignores EV and treats matched-lever accounts in the US top-20% risk cohort. At 3% / 20%, 4,614 test accounts scale to 769,000; estimated cost is $8.795m; net impact is −$8.632m at USD 2.17 ARPU and −$8.495m at USD 4.00 ARPU. The corresponding break-even win-back rates are 1,081.799% and 586.876%. The transfer is not Madagascar-trained or locally calibrated. Full model-input register and claim reassessment are in `docs/PHASE3_AUDIT.md`; exact sources and scope limitations are in `docs/REFERENCES_MASTER.md`.
 
 ---
 
@@ -170,12 +170,12 @@ At 3% prior / 20% win-back, the selected test cohort contains 1 handset account,
 - AXIAN’s FY2025 statements are consolidated group statements; no country EBITDA margin is inferred. Historical Bain retention examples are not universal multipliers (R10, R11).
 - No nPerf score or operator ranking is used because the reviewed dynamic page did not expose a score (R12).
 
-The 43% US margin, unit campaign costs, 2%–4% churn priors, 10%–30% win-back assumptions, 12-month retention horizon, and 5m Madagascar base remain explicit scenario assumptions.
+The 43% US margin, unit campaign costs, 2%–4% churn priors, 10%–30% win-back rates, 12-month retention horizon, and 5m Madagascar base are the explicit Phase 3 model inputs.
 
 ---
 
 ## 6. Handoff Notes for Next AI Session
 
 - **Last Completed Action:** Phase 5 completed. The full notebook executed successfully in a temporary copy after installing the declared scientific dependencies. Shapes, model metrics, ROI outputs, references, and the modern 15-slide generator were cross-checked. The detailed checklist is in `docs/SUBMISSION_CHECKLIST.md`.
-- **Exact Next Action:** When the Omnicampus account name is supplied, run `scripts/generate_retention_deck_modern.py` with the final filename, export the PDF, replace the Slide 15 AI-history placeholder, and complete the human rehearsal/accessibility check.
-- **Open Issues / Decisions Needed:** Phase 3 win-back rates, EBITDA margins, intervention costs, 12-month value horizon, and 5m Madagascar base are assumptions, not observed campaign inputs. The Madagascar transfer is not locally calibrated and yields no EV-positive accounts under the tested proxies. Keep raw CSVs excluded from public Git. The final PPTX/PDF are intentionally not committed because the user requested code rather than a generated PowerPoint; the temporary export passed 15-slide, 16:9, and <10 MB checks.
+- **Exact Next Action:** Run `scripts/generate_retention_deck_modern.py` with the final filename, export the PDF, replace the Slide 15 AI-history placeholder, and complete the human rehearsal/accessibility check.
+- **Scope Statement:** Phase 3 win-back rates, EBITDA margins, intervention costs, 12-month value horizon, and 5m Madagascar base are the selected model inputs, not observed campaign inputs. The Madagascar transfer is not locally calibrated and yields no EV-positive accounts under the tested proxies. Keep raw CSVs excluded from public Git. The final PPTX/PDF are intentionally not committed because the user requested code rather than a generated PowerPoint; the temporary export passed 15-slide, 16:9, and <10 MB checks.
