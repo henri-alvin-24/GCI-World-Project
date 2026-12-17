@@ -29,7 +29,7 @@
 | Phase 1: Data Audit & EDA | Complete | Manus | 2026-12-17 | Raw-column missingness, anomalies, group rates and significance tests measured; 4 visually checked 300-DPI charts; audit CSVs and executed notebook updated |
 | Phase 2: Features & Modeling | Complete | Manus | 2026-12-17 | Stratified 70/30 split; train-only preprocessing/tuning; 5 models; four visually checked 300-DPI figures; benchmark, lift, gain and permutation tables; notebook updated |
 | Phase 3: Calibration, ROI & Market | Complete | Manus | 2026-12-17 | Independent LightGBM reproduction; 2%/3%/4% prior-shift sensitivity; 9 US ROI cases; EV-qualified Madagascar transfer; three visually checked 300-DPI figures; verified reference ledger; executed notebook cell |
-| Phase 4: 15-Slide Deck Build | Not Started | - | - | `SLIDE_COPY_DRAFT.md`, `.pptx`, `.pdf` (<= 10 MB) |
+| Phase 4: 15-Slide Deck Build | Copy draft complete; PPTX/PDF intentionally deferred | Manus | 2026-12-17 | `docs/SLIDE_COPY_DRAFT.md` with exactly 15 slide specifications; user will create `.pptx` and `.pdf` manually |
 | Phase 5: Final QA & Run-All | Not Started | - | - | Full cross-check: notebook, PDF, and references |
 
 ---
@@ -177,5 +177,5 @@ The 43% US margin, unit campaign costs, 2%–4% churn priors, 10%–30% win-back
 ## 6. Handoff Notes for Next AI Session
 
 - **Last Completed Action:** Phase 3 completed. The fixed LightGBM split was independently reproduced; prior-shift correction, nine US ROI scenarios, strict Madagascar EV transfer, the forced-treatment stress test, three 300-DPI figures, source review, and the executed notebook cell were checked. The audit is in `docs/PHASE3_AUDIT.md`.
-- **Exact Next Action:** Phase 4 is the next project milestone. Do not start it until authorized. When resumed, prepare the slide-copy draft and presentation according to the assignment brief; the Omnicampus account name is still unknown, and the notebook must not be renamed prematurely.
-- **Open Issues / Decisions Needed:** Phase 3 win-back rates, EBITDA margins, intervention costs, 12-month value horizon, and 5m Madagascar base are assumptions, not observed campaign inputs. The Madagascar transfer is not locally calibrated and currently yields no EV-positive accounts. Keep the raw CSVs excluded from public Git. Preserve the balanced-sample prior, non-monotonic equipment-age risk, and non-nested-CV caveats. Phase 4 and Phase 5 remain not started.
+- **Exact Next Action:** Use `docs/SLIDE_COPY_DRAFT.md` to create the 15-slide PowerPoint and export the PDF manually. Do not rename the notebook until the Omnicampus account name is supplied. After the user-created deck is available, perform Phase 5 cross-audit against the executed notebook, the PDF, and the references.
+- **Open Issues / Decisions Needed:** Phase 3 win-back rates, EBITDA margins, intervention costs, 12-month value horizon, and 5m Madagascar base are assumptions, not observed campaign inputs. The Madagascar transfer is not locally calibrated and currently yields no EV-positive accounts. Keep the raw CSVs excluded from public Git. Preserve the balanced-sample prior, non-monotonic equipment-age risk, and non-nested-CV caveats. PPTX/PDF production and Phase 5 remain pending user action.
