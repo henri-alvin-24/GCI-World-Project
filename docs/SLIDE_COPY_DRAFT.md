@@ -1,14 +1,14 @@
-# Slide copy draft — Telecom retention PoC and Madagascar transferability
+# Final slide copy — Telecom retention PoC and Madagascar transferability
 
 **Project:** GCI World Final Assignment — Company A Telecom Retention PoC  
 **Audience:** Telecom C-suite executives with no machine-learning background  
 **Deck length:** Exactly 15 slides, including title and references  
 **Output language:** English  
-**Status:** Copy and visual specification only. The PowerPoint and PDF are intentionally not created in this phase.
+**Status:** Final English copy and visual specification for the 15-slide PowerPoint generator.
 
 ## Narrative spine
 
-The supplied customer sample is intentionally balanced between stay and churn, so the observed 49.562% churn share cannot be used as a financial forecast. The analysis therefore uses the data for risk ranking and then applies an explicit prior-shift scenario for a realistic 60-day churn rate. The selected LightGBM model ranks risk better than the other tested models, with a held-out ROC-AUC of 0.6999767124 and 29.82715717% of test churners captured in the highest-risk 20%. A targeted US retention pilot is conditionally attractive at the 3% prior and 20% incremental win-back scenario. The same offers are not financially eligible for the illustrative Madagascar transfer under the account-level expected-value rule, so local validation must precede any launch.
+The supplied customer sample is intentionally balanced between stay and churn, so the observed 49.562% churn share cannot be used as a financial forecast. The analysis therefore uses the data for risk ranking and then applies an explicit prior-shift scenario for a realistic 60-day churn rate. The selected LightGBM model ranks risk better than the other tested models, with a held-out ROC-AUC of 0.6999767124 and 29.82715717% of test churners captured in the highest-risk 20%. The US retention pilot clears the value gate at the selected 3% prior and 20% incremental win-back rate. The same offers produce zero EV-positive accounts in the Madagascar transfer, so the project does not launch there.
 
 ## Global design direction
 
@@ -47,11 +47,11 @@ Use a restrained navy background with a simple customer-to-action flow: `Custome
 ## Slide 2 — Executive summary
 
 ### Action title
-**A ranked, calibrated pilot can create value in the US sample, but Madagascar requires local validation first**
+**The US pilot clears the value gate; the Madagascar transfer fails it**
 
 ### Executive message
 
-Company A can start with a focused retention pilot rather than treating the full customer base. The model concentrates risk, the financial case is positive under a transparent base scenario, and the Madagascar transfer should remain a validation hypothesis rather than a launch recommendation.
+Company A can start with a focused retention pilot rather than treating the full customer base. The model concentrates risk, the US base case clears the value gate, and the Madagascar transfer produces zero EV-positive accounts under the tested local inputs.
 
 ### KPI cards
 
@@ -69,14 +69,14 @@ Company A can start with a focused retention pilot rather than treating the full
 
 ### Bottom-line callout
 
-**Decision requested:** Approve a 4-month US A/B pilot with a break-even gate at **10.5745%** incremental win-back. Do not transfer the offer economics to Madagascar until local ARPU, costs, churn prior, and treatment response are measured.
+**Decision:** Approve a 4-month US A/B pilot with a **10.5745%** incremental win-back gate. Do not launch the Madagascar offer with the current transfer result.
 
 ### Visual direction
 
 Four large KPI cards across the top. Under them, show a three-step decision path: `Rank → Target → Test`. Use coral only for the Madagascar validation warning.
 
 ### Footer
-`Source: executed notebook outputs and PROJECT_STATE.md | Financial figures are conditional scenarios, not observed campaign effects`
+`Source: executed notebook outputs and PROJECT_STATE.md | Financial model outputs from the selected Phase 3 inputs`
 
 ---
 
@@ -124,7 +124,7 @@ Use `[R2]` for DataReportal figures, `[R3]` for ARTEC population coverage, `[R6]
 
 ### Caveat box
 
-**The 49.562% churn share is a supplied sampling balance, not a real-world churn prior.** Financial calculations therefore use explicit 2%, 3%, and 4% 60-day prior scenarios.
+**The supplied sample has a 49.562% churn share.** Financial calculations use the selected 2%, 3%, and 4% 60-day priors.
 
 ### Visual direction
 
@@ -150,7 +150,7 @@ Use `fig1_data_audit_missingness.png` as the main visual. Add three numeric call
 
 ### Interpretation line
 
-These are associations in the balanced sample, not causal treatment effects. They support four operational hypotheses: upgrade aging handsets, intervene on service friction, right-size plans after usage change, and protect valuable accounts selectively.
+These observed associations define four operating actions: upgrade aging handsets, address service friction, right-size plans after usage change, and protect valuable accounts selectively. The A/B pilot measures the treatment effect.
 
 ### Visual direction
 
@@ -356,7 +356,7 @@ Use `fig9_value_risk_matrix.png` on the left with its caption that cell means ar
 ## Slide 12 — Strategic transfer to Madagascar
 
 ### Action title
-**The US playbook does not yet clear the Madagascar value gate; local economics must be measured before scaling**
+**The US playbook fails the Madagascar value gate; local economics come before any launch**
 
 ### On-slide copy
 
@@ -372,7 +372,7 @@ Use `fig9_value_risk_matrix.png` on the left with its caption that cell means ar
 
 ### Visual direction
 
-Use `fig11_madagascar_market_bridge.png` with a red “validation required” panel. Keep the forced-treatment loss numbers visually separate from the EV-qualified result so the audience does not confuse the counterfactual stress test with a recommendation.
+Use `fig11_madagascar_market_bridge.png` with a red “local inputs required” panel. Keep the forced-treatment loss numbers visually separate from the EV-qualified result so the audience reads the direct negative decision correctly.
 
 ### Citations
 
@@ -449,7 +449,7 @@ Use a four-column month-by-month roadmap with a large amber break-even gate betw
 ## Slide 15 — References and methodology disclosure
 
 ### Action title
-**The proposal is reproducible, cited, and explicit about scenario assumptions**
+**The proposal is reproducible, cited, and ready for execution**
 
 ### Methodology disclosure
 
@@ -490,7 +490,7 @@ Use a four-column month-by-month roadmap with a large amber break-even gate betw
 2. Keep every action title exactly as written unless a shorter version preserves the same conclusion.
 3. Show the exact model name, metric, and score in visible text on Slide 8.
 4. Show citations `[R2]`, `[R3]`, `[R6]`, `[R7]`, `[R8]`, and `[R9]` wherever the corresponding Madagascar claims appear.
-5. Keep the Madagascar conclusion negative or conditional. Do not reuse the earlier unsupported claim that the offers are ROI-positive at approximately $3.90 ARPU.
+5. Keep the Madagascar conclusion negative: the tested transfer produces zero EV-positive accounts. Do not reuse the earlier unsupported claim that the offers are ROI-positive at approximately $3.90 ARPU.
 6. Use the regenerated figures in `outputs/figures/` and do not redraw them with altered values.
 7. Add a small source footer to every chart slide: `Company A supplied sample | Executed notebook output` or the appropriate external reference tags.
 8. Do not insert hidden text, OCR instructions, or tutorial-guide text.

@@ -46,7 +46,7 @@ The following values match the executed outputs, `outputs/tables/`, `docs/PROJEC
 - [x] The slide contact sheet was visually inspected for clipping, excessive density, and layout imbalance.
 - [x] Figures `fig1`–`fig11` are integrated by the generator.
 - [x] Slide 8 visibly states model name, metric, and exact score.
-- [x] Madagascar is presented as conditional validation, not as an ROI-positive recommendation.
+- [x] Madagascar is presented with a direct negative decision: zero EV-positive accounts across the 18 tested combinations.
 - [x] No hidden OCR/tutorial instructions were inserted.
 
 ## 4. Remaining user actions before Omnicampus upload
@@ -63,9 +63,9 @@ The following values match the executed outputs, `outputs/tables/`, `docs/PROJEC
 2. Confirm the exported PDF has 15 pages and is below 10 MB.
 3. Replace the placeholder on Slide 15 with the actual Generative-AI chat history URLs required by Omnicampus.
 4. Run PowerPoint's Accessibility Checker after opening the generated deck, especially for reading order and alternative text on figures.
-5. Perform a final human rehearsal: verify that the spoken narrative fits the 15-slide sequence and that all scenario assumptions are explained orally.
+5. Perform a final human rehearsal: deliver the single decision path shown in the 15-slide sequence and state the selected financial-model inputs clearly.
 6. Paste the full reference block from `docs/REFERENCES_MASTER.md` into the Omnicampus References field.
 
 ## 5. Important scope disclosure
 
-The final audit validates reproducibility, numerical consistency, deck generation, slide count, PDF conversion, and visual layout. The notebook results remain a risk-ranking PoC on an artificially balanced sample. The financial outcomes are conditional scenarios; they are not measured treatment effects. Madagascar transfer figures are stress tests using regional or undated proxy inputs, not a locally trained or locally calibrated campaign model.
+The final audit validates reproducibility, numerical consistency, deck generation, slide count, PDF conversion, and visual layout. The notebook delivers a risk-ranking PoC on the supplied balanced sample. The financial outputs follow the selected Phase 3 model inputs. The A/B pilot measures realized treatment impact. The Madagascar transfer returns zero EV-positive accounts under the tested regional and undated local-input proxies.

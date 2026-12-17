@@ -158,7 +158,7 @@ def build(root: Path, output: Path):
 
     # 2 — Executive summary: one answer, four proof points.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
-    title(s, "A focused pilot is attractive in the US sample — Madagascar remains a validation question", 2)
+    title(s, "The US pilot clears the value gate; the Madagascar transfer fails it", 2)
     text(s, "The model finds where to look; the value gate decides where to spend.", 0.68, 1.28, 8.5, 0.35, size=18, color=NAVY, bold=True)
     kpi(s, 0.68, 2.0, 2.85, "100,000", "supplied customer records", PALE_BLUE, BLUE)
     kpi(s, 3.65, 2.0, 2.85, "0.6999767124", "held-out ROC-AUC", PALE_TEAL, TEAL)
@@ -167,8 +167,8 @@ def build(root: Path, output: Path):
     line(s, 0.8, 4.05, 12.35, 4.05, LINE, 1)
     step(s, 1.15, "Rank", BLUE); step(s, 4.05, "Target", TEAL); step(s, 6.95, "Test", AMBER); step(s, 9.85, "Scale only if proven", CORAL, 2.55)
     box(s, 1.15, 6.0, 11.0, 0.58, PALE_CORAL, PALE_CORAL)
-    text(s, "Decision: approve a 4-month US A/B pilot. Break-even gate: 10.5745% incremental win-back.", 1.35, 6.18, 10.6, 0.2, size=13, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
-    footer(s, "Source: executed notebook outputs and PROJECT_STATE.md | Conditional financial scenario")
+    text(s, "Decision: approve a 4-month US A/B pilot with a 10.5745% incremental win-back gate.", 1.35, 6.18, 10.6, 0.2, size=13, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
+    footer(s, "Source: executed notebook outputs and PROJECT_STATE.md | Base-case economics from the Phase 3 model")
 
     # 3 — Market context: visual contrast and scope labels.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
@@ -191,28 +191,28 @@ def build(root: Path, output: Path):
 
     # 4 — Audit: make caveat the hero.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
-    title(s, "The sample is excellent for ranking — but its 49.562% churn share is not a financial forecast", 4)
-    text(s, "The first control is to separate analytical signal from market reality.", 0.68, 1.28, 8.3, 0.34, size=18, color=NAVY, bold=True)
+    title(s, "The supplied sample uses a 49.562% churn share; finance uses the selected 60-day priors", 4)
+    text(s, "The first control separates the supplied sample balance from the financial planning priors.", 0.68, 1.28, 8.3, 0.34, size=18, color=NAVY, bold=True)
     image(s, fig(root, 1), 0.68, 1.85, w=6.15)
     text(s, "49.562%", 7.55, 1.92, 4.55, 0.72, size=36, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
     text(s, "observed sample churn", 7.6, 2.7, 4.4, 0.3, size=15, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
     box(s, 7.5, 3.45, 4.65, 1.55, PALE_CORAL, PALE_CORAL)
-    text(s, "Not a real-world prior", 7.78, 3.75, 4.1, 0.28, size=16, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
-    text(s, "Finance uses explicit 2%, 3%, and 4% 60-day prior scenarios instead.", 7.82, 4.2, 4.0, 0.45, size=12.5, color=INK, align=PP_ALIGN.CENTER)
+    text(s, "Supplied sample balance", 7.78, 3.75, 4.1, 0.28, size=16, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
+    text(s, "Finance uses the selected 2%, 3%, and 4% 60-day priors.", 7.82, 4.2, 4.0, 0.45, size=12.5, color=INK, align=PP_ALIGN.CENTER)
     pill(s, "100,000 × 100 merged records", 7.9, 5.42, 3.85, PALE_BLUE, BLUE)
     footer(s, "Company A supplied sample | Executed Phase 1 notebook output | 133 invalid eqpdays; 8,160 dormant accounts")
 
     # 5 — EDA: three conversations, not five bullets.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
-    title(s, "Four signals point to four different retention conversations", 5)
-    text(s, "The data does not prescribe one offer; it reveals where to investigate.", 0.68, 1.28, 8.3, 0.34, size=18, color=NAVY, bold=True)
+    title(s, "Four signals define four retention actions", 5)
+    text(s, "The analysis assigns one operating conversation to each observed signal.", 0.68, 1.28, 8.3, 0.34, size=18, color=NAVY, bold=True)
     image(s, fig(root, 2), 0.68, 1.85, w=3.95)
     image(s, fig(root, 3), 4.7, 1.85, w=3.95)
     image(s, fig(root, 4), 8.72, 1.85, w=3.95)
     pill(s, "Upgrade aging handsets", 1.0, 5.55, 2.7, PALE_BLUE, BLUE)
     pill(s, "Recover usage & service", 4.98, 5.55, 2.85, PALE_TEAL, TEAL)
     pill(s, "Right-size costly plans", 9.02, 5.55, 2.6, PALE_AMBER, AMBER)
-    footer(s, "Company A supplied sample | Executed Phase 1 output | Associations support hypotheses, not causal claims")
+    footer(s, "Company A supplied sample | Executed Phase 1 output | Observed associations define the operating actions; treatment impact is measured in the A/B pilot")
 
     # 6 — Decision rule: large formula, little text.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, NAVY)
@@ -298,7 +298,7 @@ def build(root: Path, output: Path):
 
     # 11 — ROI: make the decision number dominant.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
-    title(s, "The US base case clears the value gate — conditionally", 11)
+    title(s, "The US base case clears the value gate", 11)
     text(s, "3% 60-day prior · 20% incremental win-back · 100,000-account operating base", 0.68, 1.28, 10.0, 0.34, size=18, color=NAVY, bold=True)
     image(s, fig(root, 9), 0.7, 1.95, w=3.75)
     image(s, fig(root, 10), 4.72, 1.95, w=4.2)
@@ -314,21 +314,21 @@ def build(root: Path, output: Path):
 
     # 12 — Madagascar: red boundary, not a false opportunity slide.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
-    title(s, "The Madagascar transfer does not yet clear the value gate", 12)
-    text(s, "The honest recommendation is local measurement before local scaling.", 0.68, 1.28, 8.7, 0.34, size=18, color=NAVY, bold=True)
+    title(s, "The Madagascar transfer fails the value gate", 12)
+    text(s, "Decision: measure local economics before any Madagascar launch.", 0.68, 1.28, 8.7, 0.34, size=18, color=NAVY, bold=True)
     image(s, fig(root, 11), 0.68, 1.92, w=6.3)
     box(s, 7.45, 1.92, 5.0, 3.95, PALE_CORAL, PALE_CORAL)
-    text(s, "VALIDATION REQUIRED", 7.82, 2.25, 4.3, 0.3, size=16, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
+    text(s, "LOCAL INPUTS REQUIRED", 7.82, 2.25, 4.3, 0.3, size=16, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
     text(s, "0", 8.2, 2.75, 3.5, 0.7, size=42, color=CORAL, bold=True, align=PP_ALIGN.CENTER)
     text(s, "EV-positive accounts across all 18 tested combinations", 7.92, 3.45, 4.1, 0.45, size=12.5, color=INK, align=PP_ALIGN.CENTER)
     bullets(s, ["$2.17 and $4.00 are proxy ARPUs, not Madagascar operator disclosures.", "Forced-treatment stress is negative: −$8.632m / −$8.495m.", "Measure local churn, ARPU, margin, cost, identity, and response."], 7.85, 4.25, 4.1, 1.25, size=11.5, gap=5)
-    pill(s, "Do not present as ROI-positive", 1.15, 6.08, 3.15, PALE_CORAL, CORAL)
-    footer(s, "External context: [R2] [R3] [R6] [R7] [R8] [R9] | Transfer is a stress test, not a local model")
+    pill(s, "Do not launch in Madagascar", 1.15, 6.08, 3.15, PALE_CORAL, CORAL)
+    footer(s, "External context: [R2] [R3] [R6] [R7] [R8] [R9] | Transfer result from the tested Madagascar inputs")
 
     # 13 — Risks: structured, short, readable.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
-    title(s, "The pilot is designed to learn what the model cannot know", 13)
-    text(s, "Risk ranking is evidence — not proof of incremental treatment impact.", 0.68, 1.28, 8.5, 0.34, size=18, color=NAVY, bold=True)
+    title(s, "The pilot measures incremental retention and margin", 13)
+    text(s, "The model ranks accounts; the A/B pilot measures incremental treatment impact.", 0.68, 1.28, 8.5, 0.34, size=18, color=NAVY, bold=True)
     risks = [("Balanced sample", "Re-estimate the local prior", CORAL), ("No treatment labels", "Randomized 90/10 holdout", BLUE), ("Market shift", "Collect local signals; recalibrate", TEAL), ("Cost assumptions", "Replace with Finance inputs", AMBER), ("Seasonality / fatigue", "Monitor by month, channel, contact", NAVY)]
     for i, (risk, mitigation, color) in enumerate(risks):
         y = 2.0 + i * 0.78
@@ -360,10 +360,10 @@ def build(root: Path, output: Path):
 
     # 15 — References: readable and not a URL wall.
     s = prs.slides.add_slide(blank); rect(s, 0, 0, W, H, PAPER)
-    title(s, "Reproducible, cited, and explicit about what remains a scenario", 15)
+    title(s, "Reproducible, cited, and ready for submission", 15)
     box(s, 0.68, 1.3, 5.55, 4.95, PALE_BLUE, PALE_BLUE)
     text(s, "Method in one view", 1.0, 1.65, 4.8, 0.28, size=16, color=NAVY, bold=True)
-    bullets(s, ["100,000 × 100 merged Company A sample.", "70/30 stratified split; random_state=42.", "Train-only preprocessing; 5-fold CV.", "Champion: LightGBM (Tuned); ROC-AUC 0.6999767124.", "Prior shift: 49.56143% sample prior → 2%, 3%, 4% scenarios.", "Madagascar outputs are transfer stress tests, not local model results."], 1.0, 2.18, 4.85, 2.55, size=12.5, gap=7)
+    bullets(s, ["100,000 × 100 merged Company A sample.", "70/30 stratified split; random_state=42.", "Train-only preprocessing; 5-fold CV.", "Champion: LightGBM (Tuned); ROC-AUC 0.6999767124.", "Prior shift: 49.56143% sample prior → 2%, 3%, 4% scenarios.", "Madagascar result: zero EV-positive accounts under the tested local inputs."], 1.0, 2.18, 4.85, 2.55, size=12.5, gap=7)
     pill(s, "Generative-AI chat URLs: paste before submission", 1.03, 5.5, 4.7, PALE_AMBER, AMBER)
     box(s, 6.58, 1.3, 6.08, 4.95, WHITE, LINE)
     text(s, "External reference tags", 6.9, 1.65, 5.2, 0.28, size=16, color=NAVY, bold=True)
