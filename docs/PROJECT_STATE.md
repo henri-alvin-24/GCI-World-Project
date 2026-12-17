@@ -29,8 +29,8 @@
 | Phase 1: Data Audit & EDA | Complete | Manus | 2026-12-17 | Raw-column missingness, anomalies, group rates and significance tests measured; 4 visually checked 300-DPI charts; audit CSVs and executed notebook updated |
 | Phase 2: Features & Modeling | Complete | Manus | 2026-12-17 | Stratified 70/30 split; train-only preprocessing/tuning; 5 models; four visually checked 300-DPI figures; benchmark, lift, gain and permutation tables; notebook updated |
 | Phase 3: Calibration, ROI & Market | Complete | Manus | 2026-12-17 | Independent LightGBM reproduction; 2%/3%/4% prior-shift sensitivity; 9 US ROI cases; EV-qualified Madagascar transfer; three visually checked 300-DPI figures; verified reference ledger; executed notebook cell |
-| Phase 4: 15-Slide Deck Build | Copy draft complete; PPTX/PDF intentionally deferred | Manus | 2026-12-17 | `docs/SLIDE_COPY_DRAFT.md` with exactly 15 slide specifications; user will create `.pptx` and `.pdf` manually |
-| Phase 5: Final QA & Run-All | Not Started | - | - | Full cross-check: notebook, PDF, and references |
+| Phase 4: 15-Slide Deck Build | Modern generator complete; export intentionally deferred | Manus | 2026-12-17 | `scripts/generate_retention_deck_modern.py` generates exactly 15 modern 16:9 slides with verified figures; temporary PPTX/PDF export passed QA |
+| Phase 5: Final QA & Run-All | Complete — code-level audit | Manus | 2026-12-17 | Notebook executed top-to-bottom; metrics cross-checked; temporary deck rendered to 15-page PDF below 10 MB; final Omnicampus upload remains a user action |
 
 ---
 
@@ -176,6 +176,6 @@ The 43% US margin, unit campaign costs, 2%–4% churn priors, 10%–30% win-back
 
 ## 6. Handoff Notes for Next AI Session
 
-- **Last Completed Action:** Phase 3 completed. The fixed LightGBM split was independently reproduced; prior-shift correction, nine US ROI scenarios, strict Madagascar EV transfer, the forced-treatment stress test, three 300-DPI figures, source review, and the executed notebook cell were checked. The audit is in `docs/PHASE3_AUDIT.md`.
-- **Exact Next Action:** Use `docs/SLIDE_COPY_DRAFT.md` to create the 15-slide PowerPoint and export the PDF manually. Do not rename the notebook until the Omnicampus account name is supplied. After the user-created deck is available, perform Phase 5 cross-audit against the executed notebook, the PDF, and the references.
-- **Open Issues / Decisions Needed:** Phase 3 win-back rates, EBITDA margins, intervention costs, 12-month value horizon, and 5m Madagascar base are assumptions, not observed campaign inputs. The Madagascar transfer is not locally calibrated and currently yields no EV-positive accounts. Keep the raw CSVs excluded from public Git. Preserve the balanced-sample prior, non-monotonic equipment-age risk, and non-nested-CV caveats. PPTX/PDF production and Phase 5 remain pending user action.
+- **Last Completed Action:** Phase 5 completed. The full notebook executed successfully in a temporary copy after installing the declared scientific dependencies. Shapes, model metrics, ROI outputs, references, and the modern 15-slide generator were cross-checked. The detailed checklist is in `docs/SUBMISSION_CHECKLIST.md`.
+- **Exact Next Action:** When the Omnicampus account name is supplied, run `scripts/generate_retention_deck_modern.py` with the final filename, export the PDF, replace the Slide 15 AI-history placeholder, and complete the human rehearsal/accessibility check.
+- **Open Issues / Decisions Needed:** Phase 3 win-back rates, EBITDA margins, intervention costs, 12-month value horizon, and 5m Madagascar base are assumptions, not observed campaign inputs. The Madagascar transfer is not locally calibrated and yields no EV-positive accounts under the tested proxies. Keep raw CSVs excluded from public Git. The final PPTX/PDF are intentionally not committed because the user requested code rather than a generated PowerPoint; the temporary export passed 15-slide, 16:9, and <10 MB checks.
