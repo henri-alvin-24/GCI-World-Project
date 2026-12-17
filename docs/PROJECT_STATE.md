@@ -29,7 +29,7 @@
 | Phase 1: Data Audit & EDA | Complete | Manus | 2026-12-17 | Raw-column missingness, anomalies, group rates and significance tests measured; 4 visually checked 300-DPI charts; audit CSVs and executed notebook updated |
 | Phase 2: Features & Modeling | Complete | Manus | 2026-12-17 | Stratified 70/30 split; train-only preprocessing/tuning; 5 models; four visually checked 300-DPI figures; benchmark, lift, gain and permutation tables; notebook updated |
 | Phase 3: Calibration, ROI & Market | Complete | Manus | 2026-12-17 | Independent LightGBM reproduction; 2%/3%/4% prior-shift sensitivity; 9 US ROI cases; EV-qualified Madagascar transfer; three visually checked 300-DPI figures; verified reference ledger; executed notebook cell |
-| Phase 4: 15-Slide Deck Build | Modern generator complete; export intentionally deferred | Manus | 2026-12-17 | `scripts/generate_retention_deck_modern.py` generates exactly 15 modern 16:9 slides with verified figures; temporary PPTX/PDF export passed QA |
+| Phase 4: 15-Slide Deck Build | Complete — modern and Slidesgo-based generators validated | Manus | 2026-12-18 | `scripts/generate_retention_deck_modern.py` and `scripts/generate_retention_deck_slidesgo.py` generate exactly 15 verified 16:9 slides; the supplied `templates_InnovateBusinessPlanbySlidesgo.pptx` is the visual base for the final Slidesgo version; PPTX/PDF export passed QA |
 | Phase 5: Final QA & Run-All | Complete — code-level audit | Manus | 2026-12-17 | Notebook executed top-to-bottom; metrics cross-checked; temporary deck rendered to 15-page PDF below 10 MB; final Omnicampus upload remains a user action |
 
 ---

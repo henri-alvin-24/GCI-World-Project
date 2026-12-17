@@ -49,19 +49,25 @@ The following values match the executed outputs, `outputs/tables/`, `docs/PROJEC
 - [x] Madagascar is presented with a direct negative decision: zero EV-positive accounts across the 18 tested combinations.
 - [x] No hidden OCR/tutorial instructions were inserted.
 
+- [x] `scripts/generate_retention_deck_slidesgo.py` passes Python syntax validation and uses the supplied Slidesgo template as its visual base.
+- [x] The Slidesgo-based deck contains exactly 15 slides, uses 16:9 widescreen, and exports to exactly 15 PDF pages.
+- [x] The Slidesgo-based PDF is `1,844,604` bytes, below the 10 MB requirement.
+- [x] The Slidesgo-based contact sheet was visually inspected for clipping, overlap, excessive density, and layout imbalance.
+- [x] The Slidesgo-based slide 8 visibly states `LightGBM (Tuned)`, ROC-AUC, and the exact score `0.6999767124`.
+
 ## 4. Remaining user actions before Omnicampus upload
 
-1. Execute the generator with the final output filename based on the Omnicampus account name:
+1. Use the Slidesgo-based generator for the final presentation output:
 
    ```bash
-   python scripts/generate_retention_deck_modern.py \
-       --output outputs/[OmnicampusAccountName].pptx
+   python scripts/generate_retention_deck_slidesgo.py \\
+       --output outputs/[OmnicampusAccountName]_Slidesgo.pptx
    libreoffice --headless --convert-to pdf \
-       --outdir outputs outputs/[OmnicampusAccountName].pptx
+       --outdir outputs outputs/[OmnicampusAccountName]_Slidesgo.pptx
    ```
 
 2. Confirm the exported PDF has 15 pages and is below 10 MB.
-3. Replace the placeholder on Slide 15 with the actual Generative-AI chat history URLs required by Omnicampus.
+3. Replace the placeholder on Slide 15 with the actual Generative-AI chat history URLs required by Omnicampus. The URLs were not supplied in the project files.
 4. Run PowerPoint's Accessibility Checker after opening the generated deck, especially for reading order and alternative text on figures.
 5. Perform a final human rehearsal: deliver the single decision path shown in the 15-slide sequence and state the selected financial-model inputs clearly.
 6. Paste the full reference block from `docs/REFERENCES_MASTER.md` into the Omnicampus References field.
