@@ -1,0 +1,12 @@
+parameter,value,unit,status
+US sample churn prior,0.49561428571428573,share,measured on training split
+Madagascar 60-day churn prior,0.03,share,planning assumption; sensitivity 2%-4%
+US EBITDA margin,0.43,share,scenario assumption from user-provided plan
+Madagascar EBITDA margin proxy,0.44,share,"Airtel Francophone region H1 FY2027; regional comparator, not Madagascar-specific"
+Madagascar blended ARPU proxy,2.17,USD per month,mAccess dashboard proxy; page does not show a reference date
+Airtel Africa Francophone region ARPU proxy,4.0,USD per month,"Airtel Francophone region H1 FY2027; regional comparator, not Madagascar-specific"
+Madagascar operator base,5000000.0,subscribers,"illustrative scale assumption, not a national market fact"
+Retention value duration,12.0,months,scenario assumption
+Handset upgrade offer cost,45.0,USD per targeted account,scenario assumption
+VIP care/network relief cost,9.0,USD per targeted account,scenario assumption
+Plan right-sizing cost,3.0,USD per targeted account,scenario assumption

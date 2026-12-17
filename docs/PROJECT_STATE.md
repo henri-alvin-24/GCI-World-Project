@@ -28,7 +28,7 @@
 | Phase 0: Workspace & Init | Complete | Manus | 2026-12-17 | Drive source files located; CSV shapes `(100000, 50)` and `(100000, 51)`; inner join `(100000, 100)`; duplicate ID count 0 in each source; initial docs, notebook, and folder structure created |
 | Phase 1: Data Audit & EDA | Complete | Manus | 2026-12-17 | Raw-column missingness, anomalies, group rates and significance tests measured; 4 visually checked 300-DPI charts; audit CSVs and executed notebook updated |
 | Phase 2: Features & Modeling | Complete | Manus | 2026-12-17 | Stratified 70/30 split; train-only preprocessing/tuning; 5 models; four visually checked 300-DPI figures; benchmark, lift, gain and permutation tables; notebook updated |
-| Phase 3: Calibration, ROI & Market | Not Started | - | - | Bayesian calibration, ROI sensitivity, URLs verified |
+| Phase 3: Calibration, ROI & Market | Complete | Manus | 2026-12-17 | Independent LightGBM reproduction; 2%/3%/4% prior-shift sensitivity; 9 US ROI cases; EV-qualified Madagascar transfer; three visually checked 300-DPI figures; verified reference ledger; executed notebook cell |
 | Phase 4: 15-Slide Deck Build | Not Started | - | - | `SLIDE_COPY_DRAFT.md`, `.pptx`, `.pdf` (<= 10 MB) |
 | Phase 5: Final QA & Run-All | Not Started | - | - | Full cross-check: notebook, PDF, and references |
 
@@ -133,27 +133,49 @@ At a 0.50 threshold the champion confusion matrix is TN=9,600, FP=5,531, FN=5,26
 
 ### 4.3 Business Proposal & ROI Numbers
 
-- Realistic base churn assumption, EBITDA margin, targeted cohort size, campaign levers, expected profit, and break-even win-back rate: **Not yet measured (Phase 3).**
+**Reproduction and prior adjustment:** the Phase 3 script refit the selected LightGBM on the fixed stratified split and reproduced held-out ROC-AUC `0.6999767124` and top-20% churn capture `29.82715717%`, matching Phase 2. Training-sample churn prior is `49.56143%`. Elkan/Saerens prior-shift correction targets 60-day priors of 2%, 3%, and 4%; adjusted test-mean probabilities match those assumed priors. This is a prior-shift scenario, not empirical calibration on a representative population. Test counts are scaled linearly from 30,000 to 100,000.
+
+**US ROI method:** `EV = P(real churn) × incremental win-back × 12-month retained EBITDA − one dominant lever cost`; retained EBITDA is `max(rev_Mean, 0) × 12 × 43%`. Costs are assumptions: USD 45 handset, USD 9 care/network, and USD 3 plan right-sizing. The cohort at each prior is selected by `EV > 0` at 20% win-back, then held fixed across 10%, 20%, and 30% scenarios.
+
+| Prior | Win-back | Test cohort | Target / 100k | Gross margin / 100k | Cost / 100k | Net / 100k | ROI | Break-even win-back |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2% | 10% | 1,114 | 3,713 | $11,807.20 | $13,460 | −$1,652.80 | −12.279% | 11.3998% |
+| 2% | 20% | 1,114 | 3,713 | $23,614.40 | $13,460 | $10,154.40 | 75.441% | 11.3998% |
+| 2% | 30% | 1,114 | 3,713 | $35,421.60 | $13,460 | $21,961.60 | 163.162% | 11.3998% |
+| 3% | 10% | 1,974 | 6,580 | $24,890.04 | $26,320 | −$1,429.96 | −5.433% | 10.5745% |
+| 3% | 20% | 1,974 | 6,580 | $49,780.08 | $26,320 | $23,460.08 | 89.134% | 10.5745% |
+| 3% | 30% | 1,974 | 6,580 | $74,670.11 | $26,320 | $48,350.11 | 183.701% | 10.5745% |
+| 4% | 10% | 2,805 | 9,350 | $39,942.31 | $39,550 | $392.31 | 0.992% | 9.9018% |
+| 4% | 20% | 2,805 | 9,350 | $79,884.61 | $39,550 | $40,334.61 | 101.984% | 9.9018% |
+| 4% | 30% | 2,805 | 9,350 | $119,826.92 | $39,550 | $80,276.92 | 202.976% | 9.9018% |
+
+At 3% prior / 20% win-back, the selected test cohort contains 1 handset account, 322 care/network accounts, and 1,651 plan-right-sizing accounts. Independently rounded counts scale to 3, 1,073, and 5,503 per 100,000. Mean calibrated 60-day risks are 30.3428%, 10.9505%, and 8.6378%, respectively. Test campaign cost is $7,896; expected retained margin is $49,780.08 per 100,000; net impact is $23,460.08; ROI is 89.134%. All financial figures are conditional scenarios, not observed campaign effects.
+
+**Value × risk:** terciles are based on training revenue cut points and held-out corrected risk. Mean net EV across all matched-lever accounts is negative in all nine cells (`outputs/tables/value_risk_matrix.csv`); individual accounts can still have `EV > 0`. The heatmap caption states that means are shown before account-level EV filtering.
+
+**Madagascar transfer:** using an illustrative 5-million-account base, the 44% Francophone Africa EBITDA-margin comparator, and either the undated USD 2.17 mAccess ARPU proxy or USD 4.00 Airtel Francophone H1 FY2027 comparator, strict `EV > 0` targeting selects zero accounts in all 18 prior / win-back / ARPU combinations. Costs and impact are zero and ROI is undefined. A separate, non-actionable forced-treatment stress ignores EV and treats matched-lever accounts in the US top-20% risk cohort. At 3% / 20%, 4,614 test accounts scale to 769,000; estimated cost is $8.795m; net impact is −$8.632m at USD 2.17 ARPU and −$8.495m at USD 4.00 ARPU. The corresponding break-even win-back rates are 1,081.799% and 586.876%. The transfer is not Madagascar-trained or locally calibrated. Full assumptions and claim reassessment are in `docs/PHASE3_AUDIT.md`; exact sources and scope limitations are in `docs/REFERENCES_MASTER.md`.
 
 ---
 
-## 5. Market Context Benchmarks — Verification Required
+## 5. Market Context Benchmarks — Verified with Scope Notes
 
-The following values are planning leads from the user-provided workflow, not verified facts. Do not cite or publish them until Phase 3 verifies their original sources, dates, definitions, and canonical URLs:
+`docs/REFERENCES_MASTER.md` records 12 checked references with canonical URLs, titles, organizations, dates or observation periods, and scope notes. Market facts are not silently converted into Madagascar-specific operator inputs.
 
-- Retention/acquisition cost and profit-lift benchmarks.
-- Madagascar sector revenue and growth.
-- Madagascar mobile connections, internet use, and 3G/4G coverage.
-- Regulatory decisions and tariff changes.
-- Operator ranking, margins, ARPU, and network performance.
-- Entry-level 4G handset affordability initiatives and mobile-money account counts.
+- ARTEC reports 2023 digital-sector turnover of MGA 1,727bn, up 12.26% year over year; this is context, not a model input (R1).
+- DataReportal reports 6.30m internet users (18.7%) and 24.6m cellular connections (72.9%) in late 2026; connections are not unique people (R2).
+- ARTEC’s 2024 population coverage is 98% for 3G and 80% for 4G. Site-based coverage rates in the 2024 activity report use a different denominator (R3, R4).
+- ARTEC announced 2027 interconnection tariffs in December 2026; those rates are not model inputs (R5).
+- The GSMA handset price estimate is a continental initiative. Madagascar is not among the six initial 2026 pilots (R6, R7).
+- The mAccess USD 2.17 ARPU has no visible reference date; the USD 4.00 ARPU and 44% EBITDA margin are Airtel Africa Francophone-segment comparators, not Madagascar disclosures (R8, R9).
+- AXIAN’s FY2025 statements are consolidated group statements; no country EBITDA margin is inferred. Historical Bain retention examples are not universal multipliers (R10, R11).
+- No nPerf score or operator ranking is used because the reviewed dynamic page did not expose a score (R12).
 
-See `docs/REFERENCES_MASTER.md` for the pending reference ledger.
+The 43% US margin, unit campaign costs, 2%–4% churn priors, 10%–30% win-back assumptions, 12-month retention horizon, and 5m Madagascar base remain explicit scenario assumptions.
 
 ---
 
 ## 6. Handoff Notes for Next AI Session
 
-- **Last Completed Action:** Phase 2 feature engineering and benchmarking completed after a stratified 70/30 split, train-only preprocessing/tuning, five models, and train 5-fold stratified CV. Logistic Regression convergence and dummy tied-score Top-k handling were corrected. Tables and four 300-DPI figures were regenerated, visually inspected, and embedded with executed output in the notebook.
-- **Exact Next Action:** Execute Phase 3: calibrate champion test probabilities from the artificial sample prior to explicitly labeled 2%, 3%, and 4% real-churn scenarios; calculate expected-value/ROI sensitivities and the Madagascar transfer case using transparent assumptions; verify all external claims and canonical URLs before use.
-- **Open Issues / Decisions Needed:** Confirm the Omnicampus account name for final notebook/PDF filenames. The raw CSVs remain excluded from public Git. Madagascar market claims remain unverified and must be researched before inclusion. The supplied churn prior is artificially balanced, equipment-age group risk is non-monotonic, and CV after hyperparameter search is not nested; preserve these caveats in later analysis and storytelling.
+- **Last Completed Action:** Phase 3 completed. The fixed LightGBM split was independently reproduced; prior-shift correction, nine US ROI scenarios, strict Madagascar EV transfer, the forced-treatment stress test, three 300-DPI figures, source review, and the executed notebook cell were checked. The audit is in `docs/PHASE3_AUDIT.md`.
+- **Exact Next Action:** Phase 4 is the next project milestone. Do not start it until authorized. When resumed, prepare the slide-copy draft and presentation according to the assignment brief; the Omnicampus account name is still unknown, and the notebook must not be renamed prematurely.
+- **Open Issues / Decisions Needed:** Phase 3 win-back rates, EBITDA margins, intervention costs, 12-month value horizon, and 5m Madagascar base are assumptions, not observed campaign inputs. The Madagascar transfer is not locally calibrated and currently yields no EV-positive accounts. Keep the raw CSVs excluded from public Git. Preserve the balanced-sample prior, non-monotonic equipment-age risk, and non-nested-CV caveats. Phase 4 and Phase 5 remain not started.

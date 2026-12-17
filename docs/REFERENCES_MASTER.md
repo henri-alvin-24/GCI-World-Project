@@ -1,25 +1,36 @@
-# References Master — GCI World Final Assignment
+# References master — GCI World Final Assignment
 
-**Project:** Telecom Retention PoC & Madagascar Strategic Transferability Playbook  
-**Status:** Initialized during Phase 0; no external market claim has been verified or used in project outputs yet.
+**Project:** Telecom Retention PoC & Madagascar Strategic Transferability Playbook
+**Last checked:** 17 December 2026
+**Scope:** External sources used or critically screened for Phase 3. Project deliverables remain in English.
 
 ## Source ledger
 
-| ID | Claim / intended use | Exact title | Organization / author | Publication date | Canonical URL | Verification status |
+| ID | Claim / intended use | Exact title | Organization / author | Publication date | Canonical URL | Verification status and scope |
 |---|---|---|---|---|---|---|
-| R1 | Madagascar telecom sector revenue and 2023 growth | TBD | ARTEC | TBD | TBD | Pending Phase 3 verification |
-| R2 | Madagascar internet use and mobile connections (2025–2026) | TBD | DataReportal | TBD | TBD | Pending Phase 3 verification |
-| R3 | 3G/4G coverage in Madagascar | TBD | ARTEC | TBD | TBD | Pending Phase 3 verification |
-| R4 | Madagascar telecom regulation and tariff developments | TBD | ARTEC / Government of Madagascar | TBD | TBD | Pending Phase 3 verification |
-| R5 | Madagascar operator performance and network ranking | TBD | nPerf / operators | TBD | TBD | Pending Phase 3 verification |
-| R6 | Entry-level 4G handset affordability coalition | TBD | GSMA / participating operators | TBD | TBD | Pending Phase 3 verification |
-| R7 | Operator financial metrics and ARPU | TBD | Axian Telecom / Airtel Africa / Orange | TBD | TBD | Pending Phase 3 verification |
-| R8 | Retention economics benchmark | TBD | Reichheld & Sasser / Bain / Harvard Business Review | TBD | TBD | Pending Phase 3 verification |
+| R1 | Madagascar digital-sector revenue, 2023 | Chiffres d'affaires - Observatoire ARTEC | ARTEC | Not stated on page; 2023 observation | https://www.artec.mg/observatoire/chiffre.php | Primary regulator page reports MGA 1,727bn in 2023 vs MGA 1,538bn in 2022 (+12.26%); mobile voice/SMS +14.45% and data +25.51%. Described as digital-sector turnover. |
+| R2 | Madagascar internet users and mobile connections | Digital 2027: Madagascar | DataReportal / Simon Kemp | 5 November 2026 | https://datareportal.com/reports/digital-2027-madagascar | Reports 24.6m cellular connections (72.9% of population) and 6.30m internet users (18.7%) for late 2026. Connections can include multiple SIMs and do not equal unique people. Page notes source/base revisions and limited comparability across editions. |
+| R3 | National 3G/4G population coverage in 2024 | ARTEC: Accueil | ARTEC | Page date not stated; 2024 observation | https://www.artec.mg/ | ARTEC homepage states 3G population coverage of 98% and 4G population coverage of 80% in 2024. Used in the connectivity figure. |
+| R4 | Distinguish network-site coverage from population coverage | Rapport d’activités 2024 | ARTEC | Publication date not stated; 2024 observation | https://www.artec.mg/wp-content/uploads/2025/11/RAPPORT-DACTIVITES-2024_FINAL.pdf | Reports 3G infrastructure at 94.70% and 4G infrastructure at 70.73% of 4,042 mobile sites. These are site-based measures, not the population coverage figures in R3. Included to prevent denominator conflation; not plotted. |
+| R5 | 2027 interconnection tariff decision | INTERCONNEXION : DE NOUVEAUX TARIFS APPLICABLES EN 2027 | ARTEC | 8 December 2026 | https://www.artec.mg/2026/12/08/interconnexion-de-nouveaux-tarifs-applicables-en-2027/ | Official notice cites decision 2026-1219-ARTEC/DG/JO: voice termination at MGA 0.40/second from 1 Jan–30 Jun 2027, then zero from 1 Jul 2027; inter-operator mobile SMS are uncharged under the decision. Not used as a model input. |
+| R6 | Affordable entry-level 4G specification and $40 estimate | GSMA and Leading African Operators Propose Minimum Requirements for Affordable 4G Smartphones | GSMA | 21 October 2025 | https://www.gsma.com/newsroom/press-release/gsma-and-leading-african-operators-propose-minimum-requirements-for-affordable-4g-smartphones/ | Coalition proposal; GSMA Intelligence estimates a $40 smartphone could bring mobile internet within reach for an additional 20m people in Sub-Saharan Africa. This is an estimate and initiative, not a Madagascar retail price or confirmed subsidy. |
+| R7 | Affordable-phone pilot scope in 2026 | Pioneering Affordable Access in Africa: GSMA and Handset Affordability Coalition Members Identify Six African Countries to Pilot Affordable $40 Smartphones | GSMA | 3 March 2026 | https://www.gsma.com/newsroom/press-release/pioneering-affordable-access-in-africa-gsma-and-handset-affordability-coalition-members-identify-six-african-countries-to-pilot-affordable-40-smartphones/ | Lists DRC, Ethiopia, Nigeria, Rwanda, Tanzania, and Uganda for initial pilots; Madagascar is not among them. The $30–$40 price range is a coalition target under cost pressure, not a confirmed local offer. |
+| R8 | Madagascar blended ARPU sensitivity | Madagascar | Digital Development / mAccess Diagnostic Tool | Page date and indicator reference date not displayed | https://www.digitaldevelopment.org/countries/madagascar/ | Dashboard shows blended ARPU of USD 2.17/month. Used only as an undated proxy sensitivity, not as a dated operator disclosure. |
+| R9 | Regional ARPU and EBITDA-margin comparator | Airtel Africa plc: Results for half-year ended 30 September 2026 | Airtel Africa plc | 30 October 2026 | https://cdn-webportal.airtelstream.net/website/investor/main/pdf/Q2-2027/Investor-presentation_HY27_FINAL.pdf | Francophone Africa segment reports USD 4.0 ARPU and 44.0% EBITDA margin for H1 FY2027. Used only as a regional comparator in the Madagascar stress test; neither metric is Madagascar-specific. |
+| R10 | Check the scope of AXIAN FY2025 financial claims | AXIAN TELECOM HOLDING AND MANAGEMENT PLC — Consolidated Financial Statements for the year ended 31 December 2025 | AXIAN Telecom Holding and Management PLC; audited by Deloitte & Touche (M.E.) | Auditor’s report dated 13 April 2026 | https://www.axian-telecom.com/ac-content/uploads/2026/04/AXIAN-Telecom-FY-2025-Audited-Financial-Statements.pdf | Consolidated group statements. Not used to set a Madagascar-specific EBITDA margin. A 43.1% AXIAN/Yas figure is not adopted as a verified Madagascar-country margin in Phase 3. |
+| R11 | Historical retention-economics context | Zero defections: Quality comes to services | Frederick F. Reichheld and W. Earl Sasser Jr.; Harvard Business Review, summarized by Bain | September–October 1990; Bain page dated 1 September 1990 | https://www.bain.com/insights/zero-defections-quality-comes-to-services-harvard-business-review-hbr/ | Bain’s synopsis says some service firms can nearly double profits with 5% higher retention and gives an MBNA case. The article is contextual, with company/industry-specific examples; no universal 5x–25x acquisition-cost or 25%–95% profit multiplier is used in the ROI model. |
+| R12 | Screened but no network score used | Award for the best performances — Madagascar | nPerf | 2026 page; exact publication date not displayed | https://www.nperf.com/en/awards/mg/2026/mobile/madagascar | Dynamic page extraction returned the country and category but no operator ranking or score. No nPerf score or ranking is used in project outputs. |
+
+## Phase 3 assumption register
+
+The ROI model uses the following scenario inputs rather than treating them as independently verified Madagascar facts: a 2%, 3%, or 4% 60-day churn prior; a 10%, 20%, or 30% incremental win-back rate; twelve months of retained margin; a 43% US EBITDA-margin assumption; unit campaign costs of USD 45 for a handset offer, USD 9 for VIP care/network relief, and USD 3 for plan right-sizing; and a 5m-account Madagascar scale illustration. The costs and the account base are planning assumptions. The handset campaign cost is not a claim about the retail price of a device.
+
+The Madagascar transfer is a stress test that carries the US model’s held-out risk ranking and action mix into a hypothetical 5m-account base. It is not a Madagascar-trained prediction or local campaign result. The USD 2.17 mAccess value has no displayed reference period. Airtel’s USD 4.00 ARPU and 44.0% EBITDA margin are from the Francophone Africa segment for H1 FY2027, not Madagascar country disclosures.
 
 ## Dataset provenance
 
-The project files `telecom/Client.csv` and `telecom/Record.csv` are stored in the user's Google Drive folder `05. Final Assignment/Final Assignment/telecom`. They are excluded from Git by `.gitignore` because this repository is public. Phase 0 verified the local CSV dimensions and the inner-join result; no external market references were required for that check.
+`telecom/Client.csv` and `telecom/Record.csv` were located in the user’s Google Drive folder `Final Assignment/telecom`. Both remain local and excluded from Git because the repository is public. Phase 0 verified dimensions `(100000, 50)` and `(100000, 51)`, one-to-one `Customer_ID` matching, and merged shape `(100000, 100)`. The supplied sample churn share is 49.562%; it is not used as a real-world churn prior.
 
 ## Verification protocol
 
-For each external fact used in a notebook, chart, or slide, add a row with the exact title, responsible organization or author, publication date, canonical source URL, the exact fact supported, and a verification note. Do not copy unverified values from planning notes into final outputs. Recheck URLs at the time of use.
+For each external fact used in a notebook, chart, or slide, retain the exact page or document title, organization, date or observation period, canonical URL, supported fact, and scope note. Search snippets were used only to locate source pages; cited claims above were checked on the linked page or document. Do not transfer group, segment, site-count, proposal, or continental figures into Madagascar-specific claims without an explicit proxy label.

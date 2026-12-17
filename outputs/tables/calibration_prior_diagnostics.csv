@@ -1,0 +1,4 @@
+calibration_method,training_sample_prior,heldout_test_observed_churn_share_diagnostic_only,target_real_60d_churn_prior,mean_raw_model_probability_test,mean_calibrated_probability_test,expected_churners_from_calibrated_probability_test
+Elkan/Saerens prior-shift correction,0.49561428571428573,0.4956333333333333,0.02,0.4960667656263805,0.02660069027365109,798.0207082095327
+Elkan/Saerens prior-shift correction,0.49561428571428573,0.4956333333333333,0.03,0.4960667656263805,0.039331793599558164,1179.953807986745
+Elkan/Saerens prior-shift correction,0.49561428571428573,0.4956333333333333,0.04,0.4960667656263805,0.05174799089708028,1552.4397269124083
