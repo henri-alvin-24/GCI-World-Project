@@ -10,13 +10,13 @@ The training-sample churn share is **49.56143%**. For each prediction `p`, the s
 
 `p_real = (p × pi_real / pi_sample) / [(p × pi_real / pi_sample) + ((1 − p) × (1 − pi_real) / (1 − pi_sample))]`.
 
-The selected 60-day priors are 2%, 3%, and 4%. The corrected test-set mean probability matches each selected prior, giving 600, 900, and 1,200 expected churners per 30,000 records, respectively. This is a prior-shift adjustment, not empirical probability calibration against a representative market sample. The correction transfers the class-conditional score distributions while changing the churn prior.
+The selected 60-day priors are 2%, 3%, and 4%. The corrected test-set mean probability matches each selected prior, giving 600, 900, and 1,200 expected churners per 30,000 records, respectively. The calculation applies a prior-shift correction to the supplied sample rather than calibration on a representative market sample. The correction transfers the class-conditional score distributions while changing the churn prior.
 
 ## US expected value and ROI cases
 
 For each account, the model uses `EV = P(real churn) × selected incremental win-back rate × 12-month retained EBITDA − one dominant lever cost`. Retained EBITDA is `max(rev_Mean, 0) × 12 × 43%`. The model uses intervention costs of USD 45 for a handset offer, USD 9 for proactive care/network relief, and USD 3 for plan right-sizing. Lever thresholds are estimated on training data. A single dominant lever is assigned by deterministic precedence. For each prior, the target cohort is selected using `EV > 0` at the selected 20% base win-back rate; that cohort is held fixed across the 10%, 20%, and 30% sensitivity cases.
 
-| Assumed 60-day prior | Selected test accounts | Scaled target / 100k | Break-even win-back | Net impact / 100k at 10% | Net impact / 100k at 20% | Net impact / 100k at 30% |
+| Selected 60-day prior | Selected test accounts | Scaled target / 100k | Break-even win-back | Net impact / 100k at 10% | Net impact / 100k at 20% | Net impact / 100k at 30% |
 |---:|---:|---:|---:|---:|---:|---:|
 | 2% | 1,114 | 3,713 | 11.3998% | −$1,652.80 | $10,154.40 | $21,961.60 |
 | 3% | 1,974 | 6,580 | 10.5745% | −$1,429.96 | $23,460.08 | $48,350.11 |
